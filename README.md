@@ -7,7 +7,7 @@ The data (study area, samples, segmentations, models and maps) are in the Zenodo
 ## Setup
 
 1. Clone this repository.
-2. Download the zip archive of the Zenodo record, extract it and move its folders (`roi/`, `samples/`, `maps/`, `prodes/`, `segmentation/`, `models/` and `trajectories/`) to the root of the repository.
+2. Download the zip archives of the Zenodo record (`roi`, `samples`, `maps`, `prodes`, `segmentation`, `models` and `trajectories`) and extract them in the root of the repository.
 3. Run every script from the root of the repository. Intermediate files go to `data/` and tables and figures to `results/`; both folders are ignored by git.
 
 Steps 07 to 09 only need the Zenodo data, and `trajectories/` holds their published outputs (trajectory tables, rule summary and rules figure). Steps 01 to 06 rebuild the maps and need access to the Brazil Data Cube and GRASS GIS.
