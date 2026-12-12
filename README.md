@@ -43,9 +43,9 @@ Segmentation dates: 2018-08-29, 2019-08-29, 2020-07-27, 2021-07-28, 2022-08-13 a
 |---|---|---|
 | `07a_sample_points.R <year> [border_px]` | Stratified random sample on the map classes, FLO and NFLO excluded (Olofsson et al., 2014; seed 42), away from class borders | `results/validation/validation_points_sampled_<year>.gpkg` |
 | `07b_extract_map_class.R <year>` | Class of the map at the reviewed points | `results/validation/validation_points_maps_<year>.gpkg` |
-| `07c_accuracy_olofsson.R <year>` | Stratified estimator of Olofsson et al. (2014): overall, user's and producer's accuracy with 95% confidence intervals | `results/accuracy/accuracy_olofsson_<year>.csv` and confusion matrices |
+| `07c_accuracy_olofsson.R <year>` | Stratified estimator of Olofsson et al. (2014) on the output of 07b: overall, user's and producer's accuracy with 95% confidence intervals | `results/accuracy/accuracy_olofsson_<year>.csv` and confusion matrices |
 
-The points were reviewed by visual interpretation with the classification key. The reviewed points and the class of the map at the points are in the Zenodo archive (`samples/`), so 07c runs without the earlier steps.
+The points were reviewed by visual interpretation with the classification key. The reviewed points are in the Zenodo archive (`samples/`), so 07b and 07c run without the earlier steps.
 
 ### Transitions and trajectories (2018-2024)
 

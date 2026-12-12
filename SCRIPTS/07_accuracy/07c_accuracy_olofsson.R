@@ -4,8 +4,8 @@
 # with standard errors (Eqs. 5, 6 and 7) and 95% confidence intervals (1.96 x SE).
 #
 # Usage: Rscript SCRIPTS/07_accuracy/07c_accuracy_olofsson.R <year>
-# Input: samples/validation_points_maps_<year>.gpkg (columns reference, lulc_<year>),
-#        maps/lulc_<year>.tif
+# Input: results/validation/validation_points_maps_<year>.gpkg (output of 07b, columns
+#        reference and lulc_<year>), maps/lulc_<year>.tif
 # Output: results/accuracy/accuracy_olofsson_<year>.csv (metric, class, value, se, ci95, %),
 #         confusion_counts_<year>.csv (sample counts), confusion_proportions_<year>.csv
 #         (estimated area proportions p_ij), class_weights_<year>.csv
@@ -19,7 +19,7 @@ year <- as.integer(commandArgs(trailingOnly = TRUE)[1])
 if (is.na(year) || !year %in% 2018:2023) stop("Usage: Rscript 07c_accuracy_olofsson.R <year 2018-2023>")
 
 raster_path <- sprintf("maps/lulc_%d.tif", year)
-points_file <- sprintf("samples/validation_points_maps_%d.gpkg", year)
+points_file <- sprintf("results/validation/validation_points_maps_%d.gpkg", year)
 map_column  <- sprintf("lulc_%d", year)
 output_dir  <- "results/accuracy"
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
