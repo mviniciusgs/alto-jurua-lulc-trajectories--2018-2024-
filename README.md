@@ -7,10 +7,10 @@ The data (study area, samples, segmentations, models and maps) are in the Zenodo
 ## Setup
 
 1. Clone this repository.
-2. Download the zip archive of the Zenodo record, extract it and move its folders (`roi/`, `samples/`, `maps/`, `segmentation/` and `models/`) to the root of the repository.
+2. Download the zip archive of the Zenodo record, extract it and move its folders (`roi/`, `samples/`, `maps/`, `prodes/`, `segmentation/`, `models/` and `trajectories/`) to the root of the repository.
 3. Run every script from the root of the repository. Intermediate files go to `data/` and tables and figures to `results/`; both folders are ignored by git.
 
-Steps 07 to 09 only need the Zenodo data. Steps 01 to 06 rebuild the maps and need access to the Brazil Data Cube and GRASS GIS.
+Steps 07 to 09 only need the Zenodo data, and `trajectories/` holds their published outputs (trajectory tables, rule summary and rules figure). Steps 01 to 06 rebuild the maps and need access to the Brazil Data Cube and GRASS GIS.
 
 ## Requirements
 
@@ -33,7 +33,7 @@ Steps 07 to 09 only need the Zenodo data. Steps 01 to 06 rebuild the maps and ne
 | `SCRIPTS/05_merge/05_merge_metrics.R` | Metrics added to the cube: 19 variables x 23 composites | `data/cube/<year>/cube_segmentation_metrics.rds` |
 | `SCRIPTS/06_classification/06a_classify.R` | Random Forest (200 trees, seed 146) trained on the 1,920 samples of the year and Bayesian smoothing (13 x 13 window, smoothness 20) | `data/classification/<year>/` |
 | `SCRIPTS/06_classification/06b_mosaic_tiles.py` | Mosaic of the classified tiles | `data/classification/mosaics/lulc_<year>.tif` |
-| `SCRIPTS/06_classification/06c_prodes_mask.py` | PRODES masks: FLO over VSA and VSI in PRODES forest of the year, NFLO over PRODES non-forest | `data/classification/final_maps/lulc_<year>.tif` |
+| `SCRIPTS/06_classification/06c_prodes_mask.py` | PRODES masks (`prodes/`): FLO over VSA and VSI in PRODES forest of the year, NFLO over PRODES non-forest | `data/classification/final_maps/lulc_<year>.tif` |
 
 Segmentation dates: 2018-08-29, 2019-08-29, 2020-07-27, 2021-07-28, 2022-08-13 and 2023-08-29.
 
@@ -53,7 +53,7 @@ The points were reviewed by visual interpretation with the classification key. T
 |---|---|---|
 | `SCRIPTS/08_transitions/08_transition_matrices.py` | Transition matrices of 2018-2021, 2021-2024 and 2018-2024 | `results/transitions/` |
 | `SCRIPTS/09_trajectories/09a_observed_trajectories.py` | Seven-year class sequence of each pixel of the study area and pixel count of each sequence | `results/trajectories/observed_trajectories.csv`, `data/trajectory_id.tif` |
-| `SCRIPTS/09_trajectories/09b_classify_trajectories.py` | Class of each sequence by ordered rules on persistence, origin of the pixel and class of 2024, mapped by a lookup table | `results/trajectories/classified_trajectories.csv`, `class_summary.csv`, `trajectory_classes.tif` |
+| `SCRIPTS/09_trajectories/09b_classify_trajectories.py` | Class of each sequence by ordered rules on persistence, origin of the pixel and class of 2024, mapped by a lookup table | `results/trajectories/classified_trajectories.csv`, `class_summary.csv`, `rule_summary.csv`, `trajectory_classes.tif` |
 | `SCRIPTS/09_trajectories/09c_rules_figure.py` | Figure of the rules | `docs/trajectory_rules.png` |
 
 A trajectory is coded with two digits per year, 2018 first: `13131305010606` is FLO from 2018 to 2020, DMF in 2021, AGPE in 2022 and PA in 2023 and 2024. Pixels with no data in any year are left out. The rule that gave the class of each trajectory is in the column `rule` of `classified_trajectories.csv`.

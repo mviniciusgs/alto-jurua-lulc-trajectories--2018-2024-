@@ -6,7 +6,8 @@
 # Usage: python SCRIPTS/09_trajectories/09b_classify_trajectories.py
 # Input: outputs of 09a
 # Output: results/trajectories/classified_trajectories.csv and .xlsx (with the rule applied to
-#         each trajectory), class_summary.csv, top100_trajectories.csv and .xlsx,
+#         each trajectory), class_summary.csv, rule_summary.csv (trajectories, pixels and area
+#         per rule), top100_trajectories.csv and .xlsx,
 #         trajectory_classes.tif and trajectory_classes_style.qml (QGIS style)
 
 import os
@@ -326,6 +327,7 @@ top = df.nsmallest(TOP_N, "trajectory_id")[
 
 df.to_csv(os.path.join(out_dir, "classified_trajectories.csv"), index=False)
 summary.to_csv(os.path.join(out_dir, "class_summary.csv"), index=False)
+rules.to_csv(os.path.join(out_dir, "rule_summary.csv"), index=False)
 top.to_csv(os.path.join(out_dir, f"top{TOP_N}_trajectories.csv"), index=False)
 
 with pd.ExcelWriter(os.path.join(out_dir, "classified_trajectories.xlsx")) as xl:

@@ -3,8 +3,8 @@
 # classifier gave VSA (11) or VSI (12). The other pixels keep their class.
 #
 # Usage: python SCRIPTS/06_classification/06c_prodes_mask.py <year>
-# Input: data/classification/mosaics/lulc_<year>.tif, maps/prodes_forest_<year>.tif,
-#        maps/prodes_nonforest.tif
+# Input: data/classification/mosaics/lulc_<year>.tif, prodes/prodes_forest_<year>.tif,
+#        prodes/prodes_nonforest.tif
 # Output: data/classification/final_maps/lulc_<year>.tif (the maps/lulc_<year>.tif of Zenodo)
 
 import os
@@ -17,7 +17,7 @@ if year not in range(2018, 2024):
     sys.exit("year must be 2018 to 2023")
 
 mosaic_path = os.path.join("data/classification/mosaics", f"lulc_{year}.tif")
-masks_dir   = "maps"
+masks_dir   = "prodes"
 output_dir  = "data/classification/final_maps"
 os.makedirs(output_dir, exist_ok=True)
 

@@ -2,8 +2,10 @@
 /roi/
 /samples/
 /maps/
+/prodes/
 /segmentation/
 /models/
+/trajectories/
 
 # outputs of the scripts
 /data/
