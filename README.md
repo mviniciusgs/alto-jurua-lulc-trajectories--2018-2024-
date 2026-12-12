@@ -11,7 +11,7 @@ Code of the annual land use and land cover (LULC) maps of the Alto Juruá (Acre 
 2. Download the zip archives of the Zenodo record [10.5281/zenodo.25134864](https://doi.org/10.5281/zenodo.25134864) (`roi`, `samples`, `maps`, `prodes`, `segmentation`, `models` and `trajectories`) and extract them in the root of the repository.
 3. Run every script from the root of the repository. Intermediate files go to `data/` and tables and figures to `results/`; both folders are ignored by git.
 
-Steps 07 to 09 only need the Zenodo data, and `trajectories/` holds their published outputs (trajectory tables, rule summary and rules figure). Steps 01 to 06 rebuild the maps and need access to the Brazil Data Cube and GRASS GIS.
+Steps 07 to 09 only need the Zenodo data, and `trajectories/` holds their published outputs (trajectory tables and rule summary). Steps 01 to 06 rebuild the maps and need access to the Brazil Data Cube and GRASS GIS.
 
 ## Requirements
 
