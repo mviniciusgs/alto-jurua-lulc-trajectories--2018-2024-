@@ -62,7 +62,7 @@ A trajectory is coded with two digits per year, 2018 first: `13131305010606` is 
 
 Annual maps: 1 AGPE (small-scale agriculture), 2 AGUA (water), 3 AL (seasonally flooded areas), 4 DMC (clear-cut deforestation), 5 DMF (fire-driven deforestation), 6 PA (shrubby pasture), 7 PH (herbaceous pasture), 8 PSI (fish ponds), 9 SE (bare soil), 10 URB (urban area), 11 VSA (advanced secondary vegetation), 12 VSI (early secondary vegetation), 13 FLO (forest, PRODES), 14 NFLO (non-forest, PRODES), 255 no data.
 
-Trajectory map: the value of each class is in `class_summary.csv` and in the QGIS style `trajectory_classes_style.qml`; 0 is outside the study area.
+Trajectory map: 1 Forest, 2 Non-forest, 3 Advanced secondary vegetation, 4 Early secondary vegetation, 5 Persistent secondary vegetation, 6 Shrubby pasture, 7 Herbaceous pasture, 8 Managed pasture, 9 Regenerating pasture, 10 Small-scale agriculture, 11 Agriculture with fallow, 12 Agriculture converted to pasture or fallow, 13 Agriculture converted to herbaceous pasture, 14 Active agriculture, 15 Deforestation of the year, 16 Deforestation for other uses, 17 Deforested pasture, 18 Deforested agriculture, 22 Water, 23 Water dynamics, 24 Seasonally flooded areas, 25 Fish ponds, 26 Urban area, 27 Recently urbanized, 28 Bare soil, 29 Soil preparation for pasture, 32 Other trajectories (residual), 33 Forest regeneration, 34 Pasture converted to agriculture, 35 Pasture converted to fish ponds; 0 outside the study area.
 
 ## References
 
